@@ -1,22 +1,21 @@
-import { useEffect } from 'react'
+import { Modal as AntModal } from 'antd'
 import { TAGS, MAX_TAGS } from './lib.js'
 
+// Modal Egoo montado sobre antd: no cierra al hacer click fuera (maskClosable=false),
+// sin footer propio (cada modal trae sus botones Guardar/Cancelar).
 export function Modal({ title, onClose, children, wide }) {
-  useEffect(() => {
-    const onKey = (e) => { if (e.key === 'Escape') onClose() }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [onClose])
   return (
-    <div className="modal-back">
-      <div className={'modal' + (wide ? ' wide' : '')}>
-        <header className="modal-h">
-          <span>{title}</span>
-          <button className="x" onClick={onClose} aria-label="close">✕</button>
-        </header>
-        <div className="modal-b">{children}</div>
-      </div>
-    </div>
+    <AntModal
+      open
+      title={title}
+      onCancel={onClose}
+      footer={null}
+      maskClosable={false}
+      centered
+      width={wide ? 640 : 460}
+    >
+      {children}
+    </AntModal>
   )
 }
 

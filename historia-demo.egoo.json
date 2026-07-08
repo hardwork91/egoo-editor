@@ -1,0 +1,1288 @@
+{
+  "meta": {
+    "titulo": "La Cripta de los Ecos",
+    "descripcion": "Un descenso denso: dados, azar, dos combates, dos estadísticas vitales (Salud y Cordura) e inventario que abre y cierra caminos.",
+    "tags": [
+      "fantasy",
+      "horror",
+      "adventure"
+    ]
+  },
+  "inicio": "inicio",
+  "stats": [
+    {
+      "id": "salud",
+      "nombre": "Salud",
+      "inicial": 12,
+      "max": 12,
+      "visible": true,
+      "vital": true,
+      "finalId": "muerte"
+    },
+    {
+      "id": "energia",
+      "nombre": "Energía",
+      "inicial": 8,
+      "max": 8,
+      "visible": true,
+      "vital": false
+    },
+    {
+      "id": "cordura",
+      "nombre": "Cordura",
+      "inicial": 6,
+      "max": 6,
+      "visible": false,
+      "vital": true,
+      "finalId": "locura"
+    },
+    {
+      "id": "oro",
+      "nombre": "Oro",
+      "inicial": 0,
+      "max": 99,
+      "visible": false,
+      "vital": false
+    },
+    {
+      "id": "augurio",
+      "nombre": "Augurio",
+      "inicial": 0,
+      "max": 6,
+      "visible": false,
+      "vital": false
+    },
+    {
+      "id": "hpEsq",
+      "nombre": "Esqueleto PV",
+      "inicial": 5,
+      "max": 5,
+      "visible": false,
+      "vital": false
+    },
+    {
+      "id": "hpGua",
+      "nombre": "Guardián PV",
+      "inicial": 9,
+      "max": 9,
+      "visible": false,
+      "vital": false
+    }
+  ],
+  "items": [
+    {
+      "id": "antorcha",
+      "nombre": "Antorcha",
+      "descripcion": "Ilumina los pasajes; espanta lo que acecha."
+    },
+    {
+      "id": "llave",
+      "nombre": "Llave oxidada",
+      "descripcion": "Abre cerraduras antiguas."
+    },
+    {
+      "id": "pocion",
+      "nombre": "Poción de vida",
+      "descripcion": "Restaura 5 de salud al beberla."
+    },
+    {
+      "id": "amuleto",
+      "nombre": "Amuleto de plata",
+      "descripcion": "Protege contra lo espectral."
+    },
+    {
+      "id": "espada",
+      "nombre": "Espada mellada",
+      "descripcion": "Golpea más fuerte que los puños."
+    }
+  ],
+  "nodes": [
+    {
+      "id": "inicio",
+      "type": "texto",
+      "position": {
+        "x": 40,
+        "y": 300
+      },
+      "data": {
+        "titulo": "Entrada de la cripta",
+        "texto": "La escalera de piedra baja hacia una oscuridad húmeda. Un aliento frío sube desde las profundidades. Sobre el dintel, letras muertas: «Los ecos recuerdan».",
+        "final": false
+      }
+    },
+    {
+      "id": "altar",
+      "type": "texto",
+      "position": {
+        "x": 40,
+        "y": 520
+      },
+      "data": {
+        "titulo": "Altar profanado",
+        "texto": "Un altar roto guarda un amuleto de plata empañado. Algo te observa desde las grietas.",
+        "final": false
+      }
+    },
+    {
+      "id": "vestibulo",
+      "type": "texto",
+      "position": {
+        "x": 320,
+        "y": 200
+      },
+      "data": {
+        "titulo": "Vestíbulo en penumbra",
+        "texto": "Antorchas apagadas cuelgan de los muros. El polvo cubre huesos de quienes bajaron antes.",
+        "final": false
+      }
+    },
+    {
+      "id": "cruce",
+      "type": "texto",
+      "position": {
+        "x": 600,
+        "y": 300
+      },
+      "data": {
+        "titulo": "Cruce de túneles",
+        "texto": "Tres bocas de piedra se abren ante ti. De una llega un tintineo metálico; de otra, un susurro.",
+        "final": false
+      }
+    },
+    {
+      "id": "galeria",
+      "type": "texto",
+      "position": {
+        "x": 880,
+        "y": 140
+      },
+      "data": {
+        "titulo": "Galería de estatuas",
+        "texto": "Estatuas de guerreros custodian el pasillo. Una de ellas… se mueve.",
+        "final": false
+      }
+    },
+    {
+      "id": "pozo",
+      "type": "texto",
+      "position": {
+        "x": 880,
+        "y": 480
+      },
+      "data": {
+        "titulo": "El pozo susurrante",
+        "texto": "Un pozo sin fondo exhala un murmullo que forma palabras casi comprensibles.",
+        "final": false
+      }
+    },
+    {
+      "id": "augurioSc",
+      "type": "texto",
+      "position": {
+        "x": 1160,
+        "y": 560
+      },
+      "data": {
+        "titulo": "El augurio",
+        "texto": "El susurro se ordena en tu mente. Ves un fragmento de lo que vendrá.",
+        "final": false
+      }
+    },
+    {
+      "id": "biblioteca",
+      "type": "texto",
+      "position": {
+        "x": 1200,
+        "y": 300
+      },
+      "data": {
+        "titulo": "Biblioteca en ruinas",
+        "texto": "Estantes podridos rebosan de tomos ilegibles. Uno late débilmente, como un corazón.",
+        "final": false
+      }
+    },
+    {
+      "id": "salaSecreta",
+      "type": "texto",
+      "position": {
+        "x": 1160,
+        "y": 40
+      },
+      "data": {
+        "titulo": "Sala secreta",
+        "texto": "Tras la estatua se abre un nicho olvidado. Reina un silencio reparador.",
+        "final": false
+      }
+    },
+    {
+      "id": "puerta",
+      "type": "texto",
+      "position": {
+        "x": 1500,
+        "y": 300
+      },
+      "data": {
+        "titulo": "Puerta sellada",
+        "texto": "Una puerta de hierro con una cerradura enorme cierra el paso al fondo de la cripta.",
+        "final": false
+      }
+    },
+    {
+      "id": "guardian",
+      "type": "texto",
+      "position": {
+        "x": 1780,
+        "y": 300
+      },
+      "data": {
+        "titulo": "El Guardián espectral",
+        "texto": "Una figura translúcida con armadura antigua flota ante la última cámara. Alza una lanza de niebla.",
+        "final": false
+      }
+    },
+    {
+      "id": "camara",
+      "type": "texto",
+      "position": {
+        "x": 2060,
+        "y": 300
+      },
+      "data": {
+        "titulo": "Cámara del tesoro",
+        "texto": "Oro y reliquias se amontonan bajo una grieta por la que entra luz. Hay un cofre sellado.",
+        "final": false
+      }
+    },
+    {
+      "id": "salida",
+      "type": "texto",
+      "position": {
+        "x": 2340,
+        "y": 300
+      },
+      "data": {
+        "titulo": "La grieta de luz",
+        "texto": "Trepas por la grieta hacia el aire libre. La cripta queda atrás, pero sus ecos te seguirán.",
+        "final": true
+      }
+    },
+    {
+      "id": "muerte",
+      "type": "texto",
+      "position": {
+        "x": 2060,
+        "y": 620
+      },
+      "data": {
+        "titulo": "Fin del camino",
+        "texto": "Tu cuerpo se suma a los huesos de la cripta. Los ecos tienen una voz más.",
+        "final": true
+      }
+    },
+    {
+      "id": "locura",
+      "type": "texto",
+      "position": {
+        "x": 1200,
+        "y": 720
+      },
+      "data": {
+        "titulo": "La cordura se quiebra",
+        "texto": "Los susurros ya no se apagan. Ríes en la oscuridad para siempre.",
+        "final": true
+      }
+    },
+    {
+      "id": "caida",
+      "type": "texto",
+      "position": {
+        "x": 880,
+        "y": 700
+      },
+      "data": {
+        "titulo": "Caída",
+        "texto": "La cuerda se rompe. Golpeas la roca húmeda antes de arrastrarte de vuelta.",
+        "final": false
+      }
+    },
+    {
+      "id": "trampaDano",
+      "type": "texto",
+      "position": {
+        "x": 760,
+        "y": 40
+      },
+      "data": {
+        "titulo": "Placa de púas",
+        "texto": "El suelo cede: púas oxidadas te alcanzan antes de saltar atrás.",
+        "final": false
+      }
+    },
+    {
+      "id": "ecoOro",
+      "type": "texto",
+      "position": {
+        "x": 520,
+        "y": 40
+      },
+      "data": {
+        "titulo": "Escondrijo",
+        "texto": "Bajo una losa suelta hallas monedas antiguas.",
+        "final": false
+      }
+    },
+    {
+      "id": "locuraLeve",
+      "type": "texto",
+      "position": {
+        "x": 1200,
+        "y": 540
+      },
+      "data": {
+        "titulo": "Página maldita",
+        "texto": "Lees en voz alta sin querer. Algo dentro de ti se afloja.",
+        "final": false
+      }
+    },
+    {
+      "id": "randTrampa",
+      "type": "random",
+      "position": {
+        "x": 760,
+        "y": 300
+      },
+      "data": {}
+    },
+    {
+      "id": "trampaDado",
+      "type": "dado",
+      "position": {
+        "x": 640,
+        "y": 60
+      },
+      "data": {
+        "interpretacion": "cara"
+      }
+    },
+    {
+      "id": "sneakDice",
+      "type": "dado",
+      "position": {
+        "x": 1060,
+        "y": 140
+      },
+      "data": {
+        "interpretacion": "umbral"
+      }
+    },
+    {
+      "id": "climbDice",
+      "type": "dado",
+      "position": {
+        "x": 1060,
+        "y": 460
+      },
+      "data": {
+        "interpretacion": "umbral"
+      }
+    },
+    {
+      "id": "augurioDice",
+      "type": "dado",
+      "position": {
+        "x": 1060,
+        "y": 640
+      },
+      "data": {
+        "interpretacion": "valor",
+        "intoStat": "augurio"
+      }
+    },
+    {
+      "id": "grimDice",
+      "type": "dado",
+      "position": {
+        "x": 1400,
+        "y": 460
+      },
+      "data": {
+        "interpretacion": "cara"
+      }
+    },
+    {
+      "id": "cA_round",
+      "type": "texto",
+      "position": {
+        "x": 880,
+        "y": 900
+      },
+      "data": {
+        "titulo": "Esqueleto",
+        "texto": "El Esqueleto se yergue frente a ti. El acero decidirá.",
+        "final": false
+      }
+    },
+    {
+      "id": "cA_check",
+      "type": "random",
+      "position": {
+        "x": 1120,
+        "y": 900
+      },
+      "data": {}
+    },
+    {
+      "id": "cA_atk",
+      "type": "dado",
+      "position": {
+        "x": 1360,
+        "y": 810
+      },
+      "data": {
+        "interpretacion": "umbral"
+      }
+    },
+    {
+      "id": "cA_edie",
+      "type": "dado",
+      "position": {
+        "x": 1360,
+        "y": 1010
+      },
+      "data": {
+        "interpretacion": "umbral"
+      }
+    },
+    {
+      "id": "cB_round",
+      "type": "texto",
+      "position": {
+        "x": 1780,
+        "y": 900
+      },
+      "data": {
+        "titulo": "Guardián",
+        "texto": "El Guardián se yergue frente a ti. El acero decidirá.",
+        "final": false
+      }
+    },
+    {
+      "id": "cB_check",
+      "type": "random",
+      "position": {
+        "x": 2020,
+        "y": 900
+      },
+      "data": {}
+    },
+    {
+      "id": "cB_atk",
+      "type": "dado",
+      "position": {
+        "x": 2260,
+        "y": 810
+      },
+      "data": {
+        "interpretacion": "umbral"
+      }
+    },
+    {
+      "id": "cB_edie",
+      "type": "dado",
+      "position": {
+        "x": 2260,
+        "y": 1010
+      },
+      "data": {
+        "interpretacion": "umbral"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "cA_round",
+      "target": "cA_check",
+      "label": "Atacar",
+      "data": {
+        "etiqueta": "Atacar"
+      }
+    },
+    {
+      "id": "e2",
+      "source": "cA_round",
+      "target": "cA_round",
+      "label": "Beber",
+      "data": {
+        "etiqueta": "Beber",
+        "condiciones": [
+          {
+            "tipo": "item",
+            "item": "pocion",
+            "tiene": true
+          }
+        ],
+        "efectos": [
+          {
+            "tipo": "stat",
+            "stat": "salud",
+            "op": "add",
+            "val": 5
+          },
+          {
+            "tipo": "item",
+            "accion": "consumir",
+            "item": "pocion"
+          }
+        ]
+      }
+    },
+    {
+      "id": "e3",
+      "source": "cA_check",
+      "target": "salaSecreta",
+      "data": {
+        "condiciones": [
+          {
+            "tipo": "stat",
+            "stat": "hpEsq",
+            "op": "<=",
+            "val": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "e4",
+      "source": "cA_check",
+      "target": "cA_atk",
+      "data": {
+        "condiciones": [
+          {
+            "tipo": "stat",
+            "stat": "hpEsq",
+            "op": ">",
+            "val": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "e5",
+      "source": "cA_atk",
+      "target": "cA_edie",
+      "data": {
+        "diceOp": ">=",
+        "diceVal": 4,
+        "efectos": [
+          {
+            "tipo": "stat",
+            "stat": "hpEsq",
+            "op": "add",
+            "val": -2
+          }
+        ]
+      }
+    },
+    {
+      "id": "e6",
+      "source": "cA_atk",
+      "target": "cA_edie",
+      "data": {
+        "diceOp": "<",
+        "diceVal": 4
+      }
+    },
+    {
+      "id": "e7",
+      "source": "cA_edie",
+      "target": "cA_round",
+      "data": {
+        "diceOp": ">=",
+        "diceVal": 1,
+        "efectos": [
+          {
+            "tipo": "stat",
+            "stat": "salud",
+            "op": "add",
+            "val": -2
+          }
+        ]
+      }
+    },
+    {
+      "id": "e8",
+      "source": "cB_round",
+      "target": "cB_check",
+      "label": "Atacar",
+      "data": {
+        "etiqueta": "Atacar"
+      }
+    },
+    {
+      "id": "e9",
+      "source": "cB_round",
+      "target": "cB_round",
+      "label": "Beber",
+      "data": {
+        "etiqueta": "Beber",
+        "condiciones": [
+          {
+            "tipo": "item",
+            "item": "pocion",
+            "tiene": true
+          }
+        ],
+        "efectos": [
+          {
+            "tipo": "stat",
+            "stat": "salud",
+            "op": "add",
+            "val": 5
+          },
+          {
+            "tipo": "item",
+            "accion": "consumir",
+            "item": "pocion"
+          }
+        ]
+      }
+    },
+    {
+      "id": "e10",
+      "source": "cB_check",
+      "target": "camara",
+      "data": {
+        "condiciones": [
+          {
+            "tipo": "stat",
+            "stat": "hpGua",
+            "op": "<=",
+            "val": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "e11",
+      "source": "cB_check",
+      "target": "cB_atk",
+      "data": {
+        "condiciones": [
+          {
+            "tipo": "stat",
+            "stat": "hpGua",
+            "op": ">",
+            "val": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "e12",
+      "source": "cB_atk",
+      "target": "cB_edie",
+      "data": {
+        "diceOp": ">=",
+        "diceVal": 5,
+        "efectos": [
+          {
+            "tipo": "stat",
+            "stat": "hpGua",
+            "op": "add",
+            "val": -3
+          }
+        ]
+      }
+    },
+    {
+      "id": "e13",
+      "source": "cB_atk",
+      "target": "cB_edie",
+      "data": {
+        "diceOp": "<",
+        "diceVal": 5
+      }
+    },
+    {
+      "id": "e14",
+      "source": "cB_edie",
+      "target": "cB_round",
+      "data": {
+        "diceOp": ">=",
+        "diceVal": 1,
+        "efectos": [
+          {
+            "tipo": "stat",
+            "stat": "salud",
+            "op": "add",
+            "val": -3
+          }
+        ]
+      }
+    },
+    {
+      "id": "e15",
+      "source": "inicio",
+      "target": "vestibulo",
+      "label": "Descender",
+      "data": {
+        "etiqueta": "Descender"
+      }
+    },
+    {
+      "id": "e16",
+      "source": "inicio",
+      "target": "altar",
+      "label": "Rezar",
+      "data": {
+        "etiqueta": "Rezar",
+        "efectos": [
+          {
+            "tipo": "stat",
+            "stat": "cordura",
+            "op": "add",
+            "val": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "e17",
+      "source": "altar",
+      "target": "galeria",
+      "label": "Tomar",
+      "data": {
+        "etiqueta": "Tomar",
+        "efectos": [
+          {
+            "tipo": "item",
+            "accion": "dar",
+            "item": "amuleto"
+          },
+          {
+            "tipo": "stat",
+            "stat": "cordura",
+            "op": "add",
+            "val": -1
+          }
+        ]
+      }
+    },
+    {
+      "id": "e18",
+      "source": "altar",
+      "target": "vestibulo",
+      "label": "Ignorar",
+      "data": {
+        "etiqueta": "Ignorar"
+      }
+    },
+    {
+      "id": "e19",
+      "source": "vestibulo",
+      "target": "cruce",
+      "label": "Antorcha",
+      "data": {
+        "etiqueta": "Antorcha",
+        "efectos": [
+          {
+            "tipo": "item",
+            "accion": "dar",
+            "item": "antorcha"
+          }
+        ]
+      }
+    },
+    {
+      "id": "e20",
+      "source": "vestibulo",
+      "target": "cruce",
+      "label": "Avanzar",
+      "data": {
+        "etiqueta": "Avanzar"
+      }
+    },
+    {
+      "id": "e21",
+      "source": "cruce",
+      "target": "galeria",
+      "label": "Izquierda",
+      "data": {
+        "etiqueta": "Izquierda"
+      }
+    },
+    {
+      "id": "e22",
+      "source": "cruce",
+      "target": "randTrampa",
+      "label": "Derecha",
+      "data": {
+        "etiqueta": "Derecha"
+      }
+    },
+    {
+      "id": "e23",
+      "source": "randTrampa",
+      "target": "pozo",
+      "data": {}
+    },
+    {
+      "id": "e24",
+      "source": "randTrampa",
+      "target": "trampaDado",
+      "data": {}
+    },
+    {
+      "id": "e25",
+      "source": "randTrampa",
+      "target": "biblioteca",
+      "data": {}
+    },
+    {
+      "id": "e26",
+      "source": "trampaDado",
+      "target": "trampaDano",
+      "data": {
+        "faces": [
+          1,
+          2
+        ],
+        "efectos": [
+          {
+            "tipo": "stat",
+            "stat": "salud",
+            "op": "add",
+            "val": -4
+          }
+        ]
+      }
+    },
+    {
+      "id": "e27",
+      "source": "trampaDado",
+      "target": "biblioteca",
+      "data": {
+        "faces": [
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "id": "e28",
+      "source": "trampaDado",
+      "target": "ecoOro",
+      "data": {
+        "faces": [
+          5,
+          6
+        ],
+        "efectos": [
+          {
+            "tipo": "stat",
+            "stat": "oro",
+            "op": "add",
+            "val": 5
+          }
+        ]
+      }
+    },
+    {
+      "id": "e29",
+      "source": "trampaDano",
+      "target": "biblioteca",
+      "label": "Seguir",
+      "data": {
+        "etiqueta": "Seguir"
+      }
+    },
+    {
+      "id": "e30",
+      "source": "ecoOro",
+      "target": "biblioteca",
+      "label": "Seguir",
+      "data": {
+        "etiqueta": "Seguir"
+      }
+    },
+    {
+      "id": "e31",
+      "source": "galeria",
+      "target": "cA_round",
+      "label": "Luchar",
+      "data": {
+        "etiqueta": "Luchar"
+      }
+    },
+    {
+      "id": "e32",
+      "source": "galeria",
+      "target": "sneakDice",
+      "label": "Escabullirse",
+      "data": {
+        "etiqueta": "Escabullirse"
+      }
+    },
+    {
+      "id": "e33",
+      "source": "sneakDice",
+      "target": "biblioteca",
+      "data": {
+        "diceOp": ">=",
+        "diceVal": 4
+      }
+    },
+    {
+      "id": "e34",
+      "source": "sneakDice",
+      "target": "cA_round",
+      "data": {
+        "diceOp": "<",
+        "diceVal": 4
+      }
+    },
+    {
+      "id": "e35",
+      "source": "salaSecreta",
+      "target": "biblioteca",
+      "label": "Salir",
+      "data": {
+        "etiqueta": "Salir"
+      }
+    },
+    {
+      "id": "e36",
+      "source": "salaSecreta",
+      "target": "biblioteca",
+      "label": "Descansar",
+      "data": {
+        "etiqueta": "Descansar",
+        "efectos": [
+          {
+            "tipo": "stat",
+            "stat": "salud",
+            "op": "add",
+            "val": 2
+          },
+          {
+            "tipo": "stat",
+            "stat": "energia",
+            "op": "add",
+            "val": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "e37",
+      "source": "pozo",
+      "target": "climbDice",
+      "label": "Bajar",
+      "data": {
+        "etiqueta": "Bajar"
+      }
+    },
+    {
+      "id": "e38",
+      "source": "pozo",
+      "target": "augurioDice",
+      "label": "Escuchar",
+      "data": {
+        "etiqueta": "Escuchar"
+      }
+    },
+    {
+      "id": "e39",
+      "source": "climbDice",
+      "target": "puerta",
+      "data": {
+        "diceOp": ">=",
+        "diceVal": 3,
+        "efectos": [
+          {
+            "tipo": "stat",
+            "stat": "energia",
+            "op": "add",
+            "val": -2
+          }
+        ]
+      }
+    },
+    {
+      "id": "e40",
+      "source": "climbDice",
+      "target": "caida",
+      "data": {
+        "diceOp": "<",
+        "diceVal": 3,
+        "efectos": [
+          {
+            "tipo": "stat",
+            "stat": "salud",
+            "op": "add",
+            "val": -3
+          }
+        ]
+      }
+    },
+    {
+      "id": "e41",
+      "source": "caida",
+      "target": "cruce",
+      "label": "Arrastrarte",
+      "data": {
+        "etiqueta": "Arrastrarte"
+      }
+    },
+    {
+      "id": "e42",
+      "source": "augurioDice",
+      "target": "augurioSc",
+      "data": {}
+    },
+    {
+      "id": "e43",
+      "source": "augurioSc",
+      "target": "biblioteca",
+      "label": "Alejarte",
+      "data": {
+        "etiqueta": "Alejarte",
+        "efectos": [
+          {
+            "tipo": "stat",
+            "stat": "cordura",
+            "op": "add",
+            "val": -1
+          }
+        ]
+      }
+    },
+    {
+      "id": "e44",
+      "source": "augurioSc",
+      "target": "biblioteca",
+      "label": "Comprender",
+      "data": {
+        "etiqueta": "Comprender",
+        "condiciones": [
+          {
+            "tipo": "stat",
+            "stat": "augurio",
+            "op": ">=",
+            "val": 4
+          }
+        ],
+        "efectos": [
+          {
+            "tipo": "stat",
+            "stat": "cordura",
+            "op": "add",
+            "val": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "e45",
+      "source": "biblioteca",
+      "target": "grimDice",
+      "label": "Leer",
+      "data": {
+        "etiqueta": "Leer"
+      }
+    },
+    {
+      "id": "e46",
+      "source": "biblioteca",
+      "target": "puerta",
+      "label": "Buscar poción",
+      "data": {
+        "etiqueta": "Buscar poción",
+        "efectos": [
+          {
+            "tipo": "item",
+            "accion": "dar",
+            "item": "pocion"
+          }
+        ]
+      }
+    },
+    {
+      "id": "e47",
+      "source": "grimDice",
+      "target": "locuraLeve",
+      "data": {
+        "faces": [
+          1
+        ],
+        "efectos": [
+          {
+            "tipo": "stat",
+            "stat": "cordura",
+            "op": "add",
+            "val": -3
+          }
+        ]
+      }
+    },
+    {
+      "id": "e48",
+      "source": "grimDice",
+      "target": "puerta",
+      "data": {
+        "faces": [
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "id": "e49",
+      "source": "grimDice",
+      "target": "puerta",
+      "data": {
+        "faces": [
+          5,
+          6
+        ],
+        "efectos": [
+          {
+            "tipo": "item",
+            "accion": "dar",
+            "item": "llave"
+          }
+        ]
+      }
+    },
+    {
+      "id": "e50",
+      "source": "locuraLeve",
+      "target": "puerta",
+      "label": "Cerrar el libro",
+      "data": {
+        "etiqueta": "Cerrar el libro"
+      }
+    },
+    {
+      "id": "e51",
+      "source": "puerta",
+      "target": "guardian",
+      "label": "Abrir",
+      "data": {
+        "etiqueta": "Abrir",
+        "condiciones": [
+          {
+            "tipo": "item",
+            "item": "llave",
+            "tiene": true
+          }
+        ],
+        "efectos": [
+          {
+            "tipo": "item",
+            "accion": "consumir",
+            "item": "llave"
+          }
+        ]
+      }
+    },
+    {
+      "id": "e52",
+      "source": "puerta",
+      "target": "guardian",
+      "label": "Forzar",
+      "data": {
+        "etiqueta": "Forzar",
+        "efectos": [
+          {
+            "tipo": "stat",
+            "stat": "energia",
+            "op": "add",
+            "val": -3
+          }
+        ]
+      }
+    },
+    {
+      "id": "e53",
+      "source": "guardian",
+      "target": "camara",
+      "label": "Mostrar amuleto",
+      "data": {
+        "etiqueta": "Mostrar amuleto",
+        "condiciones": [
+          {
+            "tipo": "item",
+            "item": "amuleto",
+            "tiene": true
+          }
+        ],
+        "efectos": [
+          {
+            "tipo": "stat",
+            "stat": "cordura",
+            "op": "add",
+            "val": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "e54",
+      "source": "guardian",
+      "target": "cB_round",
+      "label": "Luchar",
+      "data": {
+        "etiqueta": "Luchar"
+      }
+    },
+    {
+      "id": "e55",
+      "source": "camara",
+      "target": "salida",
+      "label": "Coger el oro",
+      "data": {
+        "etiqueta": "Coger el oro",
+        "efectos": [
+          {
+            "tipo": "stat",
+            "stat": "oro",
+            "op": "add",
+            "val": 20
+          }
+        ]
+      }
+    },
+    {
+      "id": "e56",
+      "source": "camara",
+      "target": "salida",
+      "label": "Abrir el cofre",
+      "data": {
+        "etiqueta": "Abrir el cofre",
+        "condiciones": [
+          {
+            "tipo": "item",
+            "item": "llave",
+            "tiene": true
+          }
+        ],
+        "efectos": [
+          {
+            "tipo": "stat",
+            "stat": "oro",
+            "op": "add",
+            "val": 40
+          },
+          {
+            "tipo": "item",
+            "accion": "dar",
+            "item": "espada"
+          }
+        ]
+      }
+    }
+  ]
+}

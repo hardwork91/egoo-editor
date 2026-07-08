@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useIntl } from 'react-intl'
+import { Button, Checkbox, Input, InputNumber, Select } from 'antd'
+const { TextArea } = Input
 import {
   ReactFlow, ReactFlowProvider, Background, Controls, MiniMap, Handle, Position,
   useReactFlow, useNodesState, useEdgesState, addEdge,
@@ -16,31 +18,24 @@ import DeviceSim from './DeviceSim.jsx'
 function CondRow({ c, story, onCh, onDel, t }) {
   return (
     <div className="row">
-      <select value={c.tipo} onChange={(e) => onCh(e.target.value === 'stat'
+      <Select size="small" value={c.tipo} popupMatchSelectWidth={false} onChange={(v) => onCh(v === 'stat'
         ? { tipo: 'stat', stat: story.stats[0]?.id, op: '>=', val: 0 }
-        : { tipo: 'item', item: story.items[0]?.id, tiene: true })}>
-        <option value="stat">{t('ed.stat')}</option>
-        <option value="item">{t('ed.item')}</option>
-      </select>
+        : { tipo: 'item', item: story.items[0]?.id, tiene: true })}
+        options={[{ value: 'stat', label: t('ed.stat') }, { value: 'item', label: t('ed.item') }]} />
       {c.tipo === 'stat' ? (
         <>
-          <select value={c.stat} onChange={(e) => onCh({ ...c, stat: e.target.value })}>
-            {story.stats.map((s) => <option key={s.id} value={s.id}>{s.nombre}</option>)}
-          </select>
-          <select value={c.op} onChange={(e) => onCh({ ...c, op: e.target.value })}>
-            {OPS.map((o) => <option key={o} value={o}>{o}</option>)}
-          </select>
-          <input type="number" value={c.val} onChange={(e) => onCh({ ...c, val: Number(e.target.value) })} />
+          <Select size="small" value={c.stat} popupMatchSelectWidth={false} onChange={(v) => onCh({ ...c, stat: v })}
+            options={story.stats.map((s) => ({ value: s.id, label: s.nombre }))} />
+          <Select size="small" value={c.op} popupMatchSelectWidth={false} onChange={(v) => onCh({ ...c, op: v })}
+            options={OPS.map((o) => ({ value: o, label: o }))} />
+          <InputNumber size="small" value={c.val} onChange={(v) => onCh({ ...c, val: Number(v) })} />
         </>
       ) : (
         <>
-          <select value={c.item} onChange={(e) => onCh({ ...c, item: e.target.value })}>
-            {story.items.map((i) => <option key={i.id} value={i.id}>{i.nombre}</option>)}
-          </select>
-          <select value={c.tiene ? '1' : '0'} onChange={(e) => onCh({ ...c, tiene: e.target.value === '1' })}>
-            <option value="1">{t('ed.have')}</option>
-            <option value="0">{t('ed.notHave')}</option>
-          </select>
+          <Select size="small" value={c.item} popupMatchSelectWidth={false} onChange={(v) => onCh({ ...c, item: v })}
+            options={story.items.map((i) => ({ value: i.id, label: i.nombre }))} />
+          <Select size="small" value={c.tiene ? '1' : '0'} popupMatchSelectWidth={false} onChange={(v) => onCh({ ...c, tiene: v === '1' })}
+            options={[{ value: '1', label: t('ed.have') }, { value: '0', label: t('ed.notHave') }]} />
         </>
       )}
       <button className="mini x" onClick={onDel}>✕</button>
@@ -51,32 +46,24 @@ function CondRow({ c, story, onCh, onDel, t }) {
 function EffRow({ f, story, onCh, onDel, t }) {
   return (
     <div className="row">
-      <select value={f.tipo} onChange={(e) => onCh(e.target.value === 'stat'
+      <Select size="small" value={f.tipo} popupMatchSelectWidth={false} onChange={(v) => onCh(v === 'stat'
         ? { tipo: 'stat', stat: story.stats[0]?.id, op: 'add', val: 1 }
-        : { tipo: 'item', accion: 'dar', item: story.items[0]?.id })}>
-        <option value="stat">{t('ed.stat')}</option>
-        <option value="item">{t('ed.item')}</option>
-      </select>
+        : { tipo: 'item', accion: 'dar', item: story.items[0]?.id })}
+        options={[{ value: 'stat', label: t('ed.stat') }, { value: 'item', label: t('ed.item') }]} />
       {f.tipo === 'stat' ? (
         <>
-          <select value={f.stat} onChange={(e) => onCh({ ...f, stat: e.target.value })}>
-            {story.stats.map((s) => <option key={s.id} value={s.id}>{s.nombre}</option>)}
-          </select>
-          <select value={f.op} onChange={(e) => onCh({ ...f, op: e.target.value })}>
-            <option value="add">{t('ed.add')}</option>
-            <option value="set">{t('ed.set')}</option>
-          </select>
-          <input type="number" value={f.val} onChange={(e) => onCh({ ...f, val: Number(e.target.value) })} />
+          <Select size="small" value={f.stat} popupMatchSelectWidth={false} onChange={(v) => onCh({ ...f, stat: v })}
+            options={story.stats.map((s) => ({ value: s.id, label: s.nombre }))} />
+          <Select size="small" value={f.op} popupMatchSelectWidth={false} onChange={(v) => onCh({ ...f, op: v })}
+            options={[{ value: 'add', label: t('ed.add') }, { value: 'set', label: t('ed.set') }]} />
+          <InputNumber size="small" value={f.val} onChange={(v) => onCh({ ...f, val: Number(v) })} />
         </>
       ) : (
         <>
-          <select value={f.accion} onChange={(e) => onCh({ ...f, accion: e.target.value })}>
-            <option value="dar">{t('ed.give')}</option>
-            <option value="consumir">{t('ed.consume')}</option>
-          </select>
-          <select value={f.item} onChange={(e) => onCh({ ...f, item: e.target.value })}>
-            {story.items.map((i) => <option key={i.id} value={i.id}>{i.nombre}</option>)}
-          </select>
+          <Select size="small" value={f.accion} popupMatchSelectWidth={false} onChange={(v) => onCh({ ...f, accion: v })}
+            options={[{ value: 'dar', label: t('ed.give') }, { value: 'consumir', label: t('ed.consume') }]} />
+          <Select size="small" value={f.item} popupMatchSelectWidth={false} onChange={(v) => onCh({ ...f, item: v })}
+            options={story.items.map((i) => ({ value: i.id, label: i.nombre }))} />
         </>
       )}
       <button className="mini x" onClick={onDel}>✕</button>
@@ -114,7 +101,7 @@ function EdgeCard({ edge, sourceType, story, nodeTitle, onData, onLabel, onDel, 
     <div className="edge-card">
       <div className="ec-head">
         {sourceType === 'texto' && (
-          <input className="ec-label" value={d.etiqueta || ''} placeholder={t('edge.defaultLabel')} onKeyDown={(e) => { if (e.key === ' ') e.preventDefault() }} onChange={(e) => onLabel(e.target.value)} />
+          <Input size="small" className="ec-label" value={d.etiqueta || ''} placeholder={t('edge.defaultLabel')} onKeyDown={(e) => { if (e.key === ' ') e.preventDefault() }} onChange={(e) => onLabel(e.target.value)} />
         )}
         {sourceType === 'random' && <span className="ec-tag">{t('node.random')}</span>}
         {sourceType === 'dado' && interp === 'cara' && (
@@ -128,10 +115,9 @@ function EdgeCard({ edge, sourceType, story, nodeTitle, onData, onLabel, onDel, 
         {sourceType === 'dado' && interp === 'umbral' && (
           <div className="thr">
             <span>{t('dice.roll')}</span>
-            <select value={d.diceOp || '>='} onChange={(e) => onData({ diceOp: e.target.value })}>
-              {OPS.map((o) => <option key={o} value={o}>{o}</option>)}
-            </select>
-            <input type="number" min="1" max="6" value={d.diceVal ?? 4} onChange={(e) => onData({ diceVal: Number(e.target.value) })} />
+            <Select size="small" value={d.diceOp || '>='} popupMatchSelectWidth={false} onChange={(v) => onData({ diceOp: v })}
+              options={OPS.map((o) => ({ value: o, label: o }))} />
+            <InputNumber size="small" min={1} max={6} value={d.diceVal ?? 4} onChange={(v) => onData({ diceVal: Number(v) })} />
           </div>
         )}
         <span className="ec-to" title={nodeTitle(edge.target)}>→ {nodeTitle(edge.target)}</span>
@@ -228,15 +214,15 @@ function CombatModal({ t, stats, onClose, onGen }) {
     <Modal title={t('tb.combat')} onClose={onClose}>
       {!hasVital && <p className="hint warn">{t('combat.needVital')}</p>}
       <div className="form">
-        <label>{t('combat.enemy')}<input value={o.enemy} onChange={(e) => up('enemy', e.target.value)} /></label>
-        <label>{t('combat.enemyHp')}<input type="number" value={o.enemyHp} onChange={(e) => up('enemyHp', Number(e.target.value))} /></label>
-        <label>{t('combat.dmgToEnemy')}<input type="number" value={o.dmgToEnemy} onChange={(e) => up('dmgToEnemy', Number(e.target.value))} /></label>
-        <label>{t('combat.dmgToYou')}<input type="number" value={o.dmgToYou} onChange={(e) => up('dmgToYou', Number(e.target.value))} /></label>
-        <label>{t('combat.threshold')}<input type="number" min="1" max="6" value={o.threshold} onChange={(e) => up('threshold', Number(e.target.value))} /></label>
+        <label>{t('combat.enemy')}<Input value={o.enemy} onChange={(e) => up('enemy', e.target.value)} /></label>
+        <label>{t('combat.enemyHp')}<InputNumber style={{ width: '100%' }} value={o.enemyHp} onChange={(v) => up('enemyHp', Number(v))} /></label>
+        <label>{t('combat.dmgToEnemy')}<InputNumber style={{ width: '100%' }} value={o.dmgToEnemy} onChange={(v) => up('dmgToEnemy', Number(v))} /></label>
+        <label>{t('combat.dmgToYou')}<InputNumber style={{ width: '100%' }} value={o.dmgToYou} onChange={(v) => up('dmgToYou', Number(v))} /></label>
+        <label>{t('combat.threshold')}<InputNumber style={{ width: '100%' }} min={1} max={6} value={o.threshold} onChange={(v) => up('threshold', Number(v))} /></label>
       </div>
       <div className="modal-actions">
-        <button className="btn ghost" onClick={onClose}>{t('common.cancel')}</button>
-        <button className="btn" onClick={() => onGen(o)}>{t('combat.generate')}</button>
+        <Button onClick={onClose}>{t('common.cancel')}</Button>
+        <Button type="primary" onClick={() => onGen(o)}>{t('combat.generate')}</Button>
       </div>
     </Modal>
   )
@@ -250,26 +236,24 @@ function StatsModal({ initial, nodes, onSave, onClose, t }) {
       <div className="mng">
         {list.map((s, i) => (
           <div key={s.id} className="mng-row">
-            <input className="w" value={s.nombre} placeholder={t('stats.name')} onChange={(e) => patch(i, { nombre: e.target.value })} />
-            <input className="n" type="number" value={s.inicial} title={t('stats.initial')} onChange={(e) => patch(i, { inicial: Number(e.target.value) })} />
-            <input className="n" type="number" value={s.max} title={t('stats.max')} onChange={(e) => patch(i, { max: Number(e.target.value) })} />
-            <label className="chk sm"><input type="checkbox" checked={!!s.visible} onChange={(e) => patch(i, { visible: e.target.checked })} />{t('stats.visible')}</label>
-            <label className="chk sm"><input type="checkbox" checked={!!s.vital} onChange={(e) => patch(i, { vital: e.target.checked })} />{t('stats.vital')}</label>
+            <Input className="w" value={s.nombre} placeholder={t('stats.name')} onChange={(e) => patch(i, { nombre: e.target.value })} />
+            <InputNumber className="n" value={s.inicial} title={t('stats.initial')} onChange={(v) => patch(i, { inicial: Number(v) })} />
+            <InputNumber className="n" value={s.max} title={t('stats.max')} onChange={(v) => patch(i, { max: Number(v) })} />
+            <Checkbox checked={!!s.visible} onChange={(e) => patch(i, { visible: e.target.checked })}>{t('stats.visible')}</Checkbox>
+            <Checkbox checked={!!s.vital} onChange={(e) => patch(i, { vital: e.target.checked })}>{t('stats.vital')}</Checkbox>
             {s.vital && (
-              <select value={s.finalId || ''} title={t('stats.final')} onChange={(e) => patch(i, { finalId: e.target.value })}>
-                <option value="">{t('stats.final')}</option>
-                {nodes.filter((n) => n.type === 'texto').map((n) => <option key={n.id} value={n.id}>{n.data.titulo || n.id}</option>)}
-              </select>
+              <Select value={s.finalId || ''} popupMatchSelectWidth={false} title={t('stats.final')} onChange={(v) => patch(i, { finalId: v })}
+                options={[{ value: '', label: t('stats.final') }, ...nodes.filter((n) => n.type === 'texto').map((n) => ({ value: n.id, label: n.data.titulo || n.id }))]} />
             )}
             <button className="mini x" onClick={() => setList(list.filter((_, j) => j !== i))}>✕</button>
           </div>
         ))}
         {!list.length && <p className="hint">{t('stats.none')}</p>}
-        <button className="btn" onClick={() => setList([...list, { id: rid('s'), nombre: '', inicial: 10, max: 10, visible: list.filter((s) => s.visible).length < 2, vital: false }])}>+ {t('stats.add')}</button>
+        <Button onClick={() => setList([...list, { id: rid('s'), nombre: '', inicial: 10, max: 10, visible: list.filter((s) => s.visible).length < 2, vital: false }])}>+ {t('stats.add')}</Button>
       </div>
       <div className="modal-actions">
-        <button className="btn ghost" onClick={onClose}>{t('common.cancel')}</button>
-        <button className="btn" onClick={() => onSave(list.filter((x) => (x.nombre || '').trim()))}>{t('common.save')}</button>
+        <Button onClick={onClose}>{t('common.cancel')}</Button>
+        <Button type="primary" onClick={() => onSave(list.filter((x) => (x.nombre || '').trim()))}>{t('common.save')}</Button>
       </div>
     </Modal>
   )
@@ -283,17 +267,17 @@ function ItemsModal({ initial, onSave, onClose, t }) {
       <div className="mng">
         {list.map((it, i) => (
           <div key={it.id} className="mng-row">
-            <input className="w" value={it.nombre} placeholder={t('items.name')} onChange={(e) => patch(i, { nombre: e.target.value })} />
-            <input className="w2" value={it.descripcion || ''} placeholder={t('items.desc')} onChange={(e) => patch(i, { descripcion: e.target.value })} />
+            <Input className="w" value={it.nombre} placeholder={t('items.name')} onChange={(e) => patch(i, { nombre: e.target.value })} />
+            <Input className="w2" value={it.descripcion || ''} placeholder={t('items.desc')} onChange={(e) => patch(i, { descripcion: e.target.value })} />
             <button className="mini x" onClick={() => setList(list.filter((_, j) => j !== i))}>✕</button>
           </div>
         ))}
         {!list.length && <p className="hint">{t('items.none')}</p>}
-        <button className="btn" onClick={() => setList([...list, { id: rid('i'), nombre: '', descripcion: '' }])}>+ {t('items.add')}</button>
+        <Button onClick={() => setList([...list, { id: rid('i'), nombre: '', descripcion: '' }])}>+ {t('items.add')}</Button>
       </div>
       <div className="modal-actions">
-        <button className="btn ghost" onClick={onClose}>{t('common.cancel')}</button>
-        <button className="btn" onClick={() => onSave(list.filter((x) => (x.nombre || '').trim()))}>{t('common.save')}</button>
+        <Button onClick={onClose}>{t('common.cancel')}</Button>
+        <Button type="primary" onClick={() => onSave(list.filter((x) => (x.nombre || '').trim()))}>{t('common.save')}</Button>
       </div>
     </Modal>
   )
@@ -308,20 +292,20 @@ function MetaModal({ initial, taken, storyId, onSave, onClose, t }) {
     <Modal title={t('tb.meta')} onClose={onClose}>
       <div className="form">
         <label>{t('meta.title')}
-          <input autoFocus value={d.titulo || ''} onChange={(e) => setD({ ...d, titulo: e.target.value })} />
+          <Input autoFocus value={d.titulo || ''} onChange={(e) => setD({ ...d, titulo: e.target.value })} />
         </label>
         {titleEmpty && <p className="hint warn">{t('meta.needTitle')}</p>}
         {!titleEmpty && dup && <p className="hint warn">{t('meta.dup')}</p>}
         <label>{t('meta.desc')}
-          <textarea rows={3} value={d.descripcion || ''} onChange={(e) => setD({ ...d, descripcion: e.target.value })} />
+          <TextArea rows={3} value={d.descripcion || ''} onChange={(e) => setD({ ...d, descripcion: e.target.value })} />
         </label>
         <div className="tags-field">
           <span className="tags-l">{t('meta.tags')}</span>
           <TagChips value={d.tags || []} onChange={(v) => setD({ ...d, tags: v })} t={t} />
         </div>
         <div className="modal-actions">
-          <button className="btn ghost" onClick={onClose}>{t('common.cancel')}</button>
-          <button className="btn" disabled={!canSave} onClick={() => onSave(d)}>{t('common.save')}</button>
+          <Button onClick={onClose}>{t('common.cancel')}</Button>
+          <Button type="primary" disabled={!canSave} onClick={() => onSave(d)}>{t('common.save')}</Button>
         </div>
       </div>
     </Modal>
@@ -366,15 +350,15 @@ function WriteView({ story, order, unreachSet, nodeTitle, onPatch, onEdgeLabel, 
             <section id={'wv-' + id} className={'wv-scene' + (n.data.final ? ' final' : '')}>
               <div className="wv-h">
                 {id === story.inicio && <span className="wv-start" title={t('rail.start')}>▸</span>}
-                <input className="wv-title" value={n.data.titulo || ''} placeholder={t('insp.titlePh')} onChange={(e) => onPatch(id, { titulo: e.target.value })} />
-                {id !== story.inicio && <label className="chk sm wv-finalchk"><input type="checkbox" checked={!!n.data.final} onChange={(e) => onPatch(id, { final: e.target.checked })} /> {t('insp.final')}</label>}
+                <Input variant="borderless" className="wv-title" value={n.data.titulo || ''} placeholder={t('insp.titlePh')} onChange={(e) => onPatch(id, { titulo: e.target.value })} />
+                {id !== story.inicio && <Checkbox className="wv-finalchk" checked={!!n.data.final} onChange={(e) => onPatch(id, { final: e.target.checked })}>{t('insp.final')}</Checkbox>}
               </div>
-              <textarea className="wv-text" value={n.data.texto || ''} placeholder={t('insp.textPh')} rows={4} onChange={(e) => onPatch(id, { texto: e.target.value })} />
+              <TextArea className="wv-text" value={n.data.texto || ''} placeholder={t('insp.textPh')} autoSize={{ minRows: 4 }} onChange={(e) => onPatch(id, { texto: e.target.value })} />
               <div className="wv-opts">
                 {outs.length ? outs.map((e) => (
                   <div key={e.id} className="wv-opt">
                     <span className="wv-arrow">↳</span>
-                    <input className="wv-optlabel" value={(e.data && e.data.etiqueta) || ''} placeholder={t('edge.defaultLabel')}
+                    <Input size="small" className="wv-optlabel" value={(e.data && e.data.etiqueta) || ''} placeholder={t('edge.defaultLabel')}
                       onKeyDown={(ev) => { if (ev.key === ' ') ev.preventDefault() }} onChange={(ev) => onEdgeLabel(e.id, ev.target.value)} />
                     <button className="wv-link" onClick={() => scrollTo(e.target)}>→ {nodeTitle(e.target)}</button>
                   </div>
@@ -393,8 +377,9 @@ function EditorInner({ story, onBack }) {
   const intl = useIntl()
   const t = useCallback((id, values) => intl.formatMessage({ id }, values), [intl])
   const rf = useReactFlow()
-  const fileRef = useRef(null)
   const canvasRef = useRef(null)
+  const clipRef = useRef(null) // portapapeles de nodo (sin aristas)
+  const mouseRef = useRef({ x: 0, y: 0, inside: false }) // posición del ratón sobre el canvas
   const storyId = story.id
 
   const [nodes, setNodes, onNodesChange] = useNodesState(story.nodes)
@@ -535,6 +520,84 @@ function EditorInner({ story, onBack }) {
     setNodes((ns) => [...ns, { id, type, position: pos, data }])
     setSelId(id)
   }
+  // Auto-organiza el grafo por capas de izquierda a derecha; cada hijo queda estrictamente a la derecha de su padre.
+  const autoLayout = () => {
+    if (!nodes.length) return
+    const XG = 600, YG = 176
+    const ids = new Set(nodes.map((n) => n.id))
+    const adj = {}
+    for (const n of nodes) adj[n.id] = []
+    for (const e of edges) if (ids.has(e.source) && ids.has(e.target)) adj[e.source].push(e.target)
+
+    // 1) detectar aristas de retorno (ciclos, p.ej. bucles de combate) con DFS para romperlas
+    const color = {} // undefined=blanco, 1=gris (en pila), 2=negro
+    const back = new Set() // claves "src>tgt"
+    const dfs = (u) => {
+      color[u] = 1
+      for (const v of adj[u]) {
+        if (color[v] === 1) back.add(u + '>' + v)
+        else if (color[v] === undefined) dfs(v)
+      }
+      color[u] = 2
+    }
+    dfs(inicio)
+    for (const n of nodes) if (color[n.id] === undefined) dfs(n.id)
+
+    // 2) DAG hacia adelante (sin aristas de retorno, sin duplicados) + padres
+    const seen = new Set()
+    const children = {}, parents = {}, indeg = {}
+    for (const n of nodes) { children[n.id] = []; parents[n.id] = []; indeg[n.id] = 0 }
+    for (const e of edges) {
+      if (!ids.has(e.source) || !ids.has(e.target)) continue
+      const k = e.source + '>' + e.target
+      if (back.has(k) || seen.has(k)) continue
+      seen.add(k)
+      children[e.source].push(e.target); parents[e.target].push(e.source); indeg[e.target]++
+    }
+
+    // 3) capa por CAMINO MÁS LARGO (topológico Kahn) → forward edge ⇒ hijo a la derecha
+    const layer = {}
+    const queue = []
+    for (const n of nodes) if (indeg[n.id] === 0) { layer[n.id] = 0; queue.push(n.id) }
+    for (let i = 0; i < queue.length; i++) {
+      const u = queue[i]
+      for (const v of children[u]) {
+        layer[v] = Math.max(layer[v] ?? 0, layer[u] + 1)
+        if (--indeg[v] === 0) queue.push(v)
+      }
+    }
+
+    // 4) agrupar por capa y ordenar por baricentro de padres (varias pasadas, reduce cruces)
+    const byLayer = {}
+    let maxL = 0
+    for (const n of nodes) { const L = layer[n.id] ?? 0; (byLayer[L] || (byLayer[L] = [])).push(n.id); if (L > maxL) maxL = L }
+    const pos = {}
+    for (let L = 0; L <= maxL; L++) (byLayer[L] || []).forEach((id, i) => { pos[id] = { x: L * XG, y: i * YG } })
+    for (let s = 0; s < 4; s++) {
+      for (let L = 1; L <= maxL; L++) {
+        const arr = byLayer[L]; if (!arr) continue
+        const bary = {}
+        for (const id of arr) {
+          const ys = parents[id].map((p) => pos[p]?.y).filter((v) => v !== undefined)
+          bary[id] = ys.length ? ys.reduce((a, b) => a + b, 0) / ys.length : pos[id].y
+        }
+        arr.sort((a, b) => bary[a] - bary[b])
+        arr.forEach((id, i) => { pos[id].y = i * YG })
+      }
+    }
+
+    // 5) centrar cada capa verticalmente
+    const maxCount = Math.max(1, ...Object.values(byLayer).map((l) => l.length))
+    for (let L = 0; L <= maxL; L++) {
+      const arr = byLayer[L]; if (!arr) continue
+      const offset = ((maxCount - arr.length) / 2) * YG
+      arr.forEach((id, i) => { pos[id] = { x: L * XG, y: offset + i * YG } })
+    }
+
+    setNodes((ns) => ns.map((n) => (pos[n.id] ? { ...n, position: pos[n.id] } : n)))
+    setSelId(null); setSelEdgeId(null)
+    setTimeout(() => rf.fitView({ duration: 500, padding: 0.15 }), 60)
+  }
   const sel = nodes.find((n) => n.id === selId) || null
   const selEdge = !sel && selEdgeId ? edges.find((e) => e.id === selEdgeId) || null : null
   const selEdgeSrcType = selEdge ? (nodes.find((n) => n.id === selEdge.source)?.type || 'texto') : null
@@ -562,7 +625,29 @@ function EditorInner({ story, onBack }) {
       const el = document.activeElement
       const tag = el && el.tagName
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (el && el.isContentEditable)) return
-      if (e.key === 'Delete') {
+      const ctrl = e.ctrlKey || e.metaKey
+      const k = e.key.toLowerCase()
+      if (ctrl && k === 'c') {
+        const n = nodes.find((x) => x.id === selId)
+        if (n) clipRef.current = { type: n.type, data: JSON.parse(JSON.stringify(n.data || {})), position: n.position }
+      } else if (ctrl && k === 'v') {
+        if (clipRef.current) {
+          e.preventDefault()
+          const id = rid()
+          let pos = { x: (clipRef.current.position?.x ?? 240) + 40, y: (clipRef.current.position?.y ?? 200) + 40 }
+          const el = canvasRef.current
+          const m = mouseRef.current
+          if (el && rf.screenToFlowPosition) {
+            const r = el.getBoundingClientRect()
+            // en el ratón si está dentro del canvas; si no, en el centro del encuadre actual
+            const pt = m.inside ? { x: m.x, y: m.y } : { x: r.left + r.width / 2, y: r.top + r.height / 2 }
+            const c = rf.screenToFlowPosition(pt)
+            pos = { x: c.x - 95, y: c.y - 45 } // centrar el nodo bajo el punto
+          }
+          setNodes((ns) => [...ns, { id, type: clipRef.current.type, position: pos, data: JSON.parse(JSON.stringify(clipRef.current.data || {})) }])
+          setSelId(id); setSelEdgeId(null)
+        }
+      } else if (e.key === 'Delete') {
         if (selId) { e.preventDefault(); deleteSel() }
         else if (selEdgeId) { e.preventDefault(); delEdge(selEdgeId); setSelEdgeId(null) }
       } else if (e.code === 'Space') {
@@ -580,17 +665,6 @@ function EditorInner({ story, onBack }) {
     a.href = URL.createObjectURL(blob)
     a.download = (meta.titulo ? meta.titulo.replace(/\s+/g, '-').toLowerCase() : 'historia') + '.egoo.json'
     a.click(); URL.revokeObjectURL(a.href)
-  }
-  const importJSON = (file) => {
-    if (!confirm(t('import.confirm'))) return
-    const r = new FileReader()
-    r.onload = () => {
-      try {
-        const s = migrate(JSON.parse(r.result), intl)
-        setMeta({ ...s.meta, titulo: meta.titulo }); setStats(s.stats); setItems(s.items); setNodes(s.nodes); setEdges(s.edges); setSelId(null); setDirty(true)
-      } catch { alert(t('import.err')) }
-    }
-    r.readAsText(file)
   }
   const usb = async () => {
     if (!('serial' in navigator)) { alert(t('usb.unsupported')); return }
@@ -699,15 +773,23 @@ function EditorInner({ story, onBack }) {
       </aside>
       <header className="toolbar">
           <button className="btn ghost sm" onClick={back} title={t('common.back')}>←</button>
+          <button className="story-name" onClick={() => setModal('meta')} title={t('tb.meta')}>
+            {meta.titulo || t('lib.untitled')}
+          </button>
           <button className="btn ghost sm" onClick={undo} disabled={!(pastRef.current.length || histTimer.current)} title={t('tb.undo')}>↶</button>
           <button className="btn ghost sm" onClick={redo} disabled={!futureRef.current.length} title={t('tb.redo')}>↷</button>
+          {view === 'graph' && (
+            <button className="btn ghost sm" onClick={autoLayout} title={t('tb.tidy')}>
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <rect x="2" y="9" width="6" height="6" rx="1" /><rect x="15" y="3" width="7" height="5" rx="1" /><rect x="15" y="16" width="7" height="5" rx="1" /><path d="M8 12h4M12 12v-6.5h3M12 12v6.5h3" />
+              </svg>
+              <span>{t('tb.tidy')}</span>
+            </button>
+          )}
           <div className="view-toggle">
             <button className={view === 'graph' ? 'on' : ''} onClick={() => setView('graph')}>{t('tb.graph')}</button>
             <button className={view === 'write' ? 'on' : ''} onClick={() => setView('write')}>{t('tb.write')}</button>
           </div>
-          <button className="story-name" onClick={() => setModal('meta')} title={t('tb.meta')}>
-            {meta.titulo || t('lib.untitled')}{dirty ? <span className="dot-dirty" /> : null}
-          </button>
           <div className="search-box">
             <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t('search.ph')} aria-label={t('search.ph')} />
             {q && (
@@ -723,21 +805,19 @@ function EditorInner({ story, onBack }) {
             )}
           </div>
           <div className="tools">
-            <button className="btn ghost" onClick={deleteSel} disabled={!selId}>{t('tb.delete')}</button>
             <button className={'btn ghost' + (problems.length ? ' has-warn' : '')} onClick={() => setModal('problems')}>{t('tb.check')}{problems.length ? ' (' + problems.length + ')' : ''}</button>
             <span className="sep" />
             <button className="btn ghost" onClick={exportJSON}>{t('tb.export')}</button>
-            <button className="btn ghost" onClick={() => fileRef.current?.click()}>{t('tb.import')}</button>
             <button className="btn ghost" onClick={usb}>{t('tb.usb')}</button>
-            <input ref={fileRef} type="file" accept=".json,application/json" style={{ display: 'none' }}
-              onChange={(e) => { if (e.target.files[0]) importJSON(e.target.files[0]); e.target.value = '' }} />
             <span className="sep" />
             <button className="btn" onClick={save} disabled={!canSave || saving}>{dirty ? t('common.save') : t('common.saved')}</button>
             <LanguageSwitcher />
           </div>
         </header>
         {view === 'graph' ? (
-        <div className="canvas" ref={canvasRef}>
+        <div className="canvas" ref={canvasRef}
+          onMouseMove={(e) => { mouseRef.current = { x: e.clientX, y: e.clientY, inside: true } }}
+          onMouseLeave={() => { mouseRef.current.inside = false }}>
           <ReactFlow nodes={rfNodes} edges={rfEdges} onNodesChange={onNodesChange} onEdgesChange={onEdgesChange}
             onConnect={onConnect} nodeTypes={nodeTypes} onNodeClick={(_, n) => { setSelId(n.id); setSelEdgeId(null) }}
             onEdgeClick={(_, e) => { const src = nodes.find((n) => n.id === e.source); if (src && src.type === 'dado') { setSelId(src.id); setSelEdgeId(null) } else { setSelEdgeId(e.id); setSelId(null) } }}
@@ -773,7 +853,7 @@ function EditorInner({ story, onBack }) {
               <EdgeCard edge={selEdge} sourceType={selEdgeSrcType} story={st} nodeTitle={nodeTitle} t={t}
                 onData={(p) => setEdgeData(selEdge.id, p)} onLabel={(v) => setEdgeLabel(selEdge.id, v)} onDel={() => { delEdge(selEdge.id); setSelEdgeId(null) }} />
               {selEdgeSrcType === 'texto' && <p className="hint">{t('edge.oneWord')}</p>}
-              <button className="btn danger block" onClick={() => { delEdge(selEdge.id); setSelEdgeId(null) }}>{t('insp.delEdge')}</button>
+              <Button danger block className="block" onClick={() => { delEdge(selEdge.id); setSelEdgeId(null) }}>{t('insp.delEdge')}</Button>
             </div>
           ) : !sel ? (
             <div className="empty">
@@ -792,18 +872,13 @@ function EditorInner({ story, onBack }) {
           ) : sel.type === 'dado' ? (
             <div className="fields">
               <label>{t('node.dice')} · d6</label>
-              <select value={sel.data.interpretacion || 'umbral'} onChange={(e) => patchNode({ interpretacion: e.target.value })}>
-                <option value="umbral">{t('dice.threshold')}</option>
-                <option value="cara">{t('dice.face')}</option>
-                <option value="valor">{t('dice.value')}</option>
-              </select>
+              <Select value={sel.data.interpretacion || 'umbral'} onChange={(v) => patchNode({ interpretacion: v })}
+                options={[{ value: 'umbral', label: t('dice.threshold') }, { value: 'cara', label: t('dice.face') }, { value: 'valor', label: t('dice.value') }]} />
               {sel.data.interpretacion === 'valor' && (
                 <>
                   <label>{t('dice.intoStat')}</label>
-                  <select value={sel.data.intoStat || ''} onChange={(e) => patchNode({ intoStat: e.target.value })}>
-                    <option value="">—</option>
-                    {stats.map((s) => <option key={s.id} value={s.id}>{s.nombre}</option>)}
-                  </select>
+                  <Select value={sel.data.intoStat || ''} onChange={(v) => patchNode({ intoStat: v })}
+                    options={[{ value: '', label: '—' }, ...stats.map((s) => ({ value: s.id, label: s.nombre }))]} />
                 </>
               )}
               <label>{t('insp.options')}</label>
@@ -814,17 +889,17 @@ function EditorInner({ story, onBack }) {
           ) : (
             <div className="fields">
               <label>{t('insp.title')}</label>
-              <input value={sel.data.titulo || ''} onChange={(e) => patchNode({ titulo: e.target.value })} placeholder={t('insp.titlePh')} />
+              <Input value={sel.data.titulo || ''} onChange={(e) => patchNode({ titulo: e.target.value })} placeholder={t('insp.titlePh')} />
               <label>{t('insp.text')}</label>
-              <textarea value={sel.data.texto || ''} onChange={(e) => patchNode({ texto: e.target.value })} rows={5} placeholder={t('insp.textPh')} />
-              {sel.id !== inicio && <label className="chk"><input type="checkbox" checked={!!sel.data.final} onChange={(e) => patchNode({ final: e.target.checked })} /> {t('insp.final')}</label>}
-              <label>{t('insp.options')}</label>
+              <TextArea value={sel.data.texto || ''} onChange={(e) => patchNode({ texto: e.target.value })} rows={5} placeholder={t('insp.textPh')} />
+              {sel.id !== inicio && <Checkbox checked={!!sel.data.final} onChange={(e) => patchNode({ final: e.target.checked })}>{t('insp.final')}</Checkbox>}
+              {(outs.length || !sel.data.final) && <label>{t('insp.options')}</label>}
               {outs.length ? outs.map((e) => (
                 <EdgeCard key={e.id} edge={e} sourceType="texto" story={st} nodeTitle={nodeTitle} t={t} onData={(p) => setEdgeData(e.id, p)} onLabel={(v) => setEdgeLabel(e.id, v)} onDel={() => delEdge(e.id)} />
-              )) : <p className="hint">{t('insp.noOptions')}</p>}
+              )) : (!sel.data.final && <p className="hint">{t('insp.noOptions')}</p>)}
             </div>
           )}
-          {sel && <button className="btn danger block" onClick={deleteSel}>{t('insp.delNode')}</button>}
+          {sel && <Button danger block className="block" onClick={deleteSel}>{t('insp.delNode')}</Button>}
         </section>
 
         <section className="sim">
@@ -871,7 +946,7 @@ function EditorInner({ story, onBack }) {
             </ul>
           ) : <p className="ok">{t('problems.none')}</p>}
           <div className="modal-actions">
-            <button className="btn" onClick={() => setModal(null)}>{t('common.close')}</button>
+            <Button type="primary" onClick={() => setModal(null)}>{t('common.close')}</Button>
           </div>
         </Modal>
       )}

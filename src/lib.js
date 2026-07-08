@@ -213,9 +213,9 @@ export function validate(story, tr) {
     if (!ids.has(e.target) || !ids.has(e.source)) problems.push({ level: 'error', msg: tr('val.brokenEdge') })
   }
 
-  // alcanzabilidad desde inicio
+  // alcanzabilidad desde inicio (+ destinos de stats vitales, que se alcanzan por finalId)
   const seen = new Set()
-  const stack = [story.inicio]
+  const stack = [story.inicio, ...story.stats.filter((s) => s.vital && s.finalId).map((s) => s.finalId)]
   while (stack.length) {
     const id = stack.pop()
     if (!id || seen.has(id) || !ids.has(id)) continue
